@@ -33,10 +33,10 @@ def derivative(coefficient, v_power, d_power):
 
 # This function calculates monomial derivatives with a positive fractional coefficient
 def derivative_pos_fractional_coefficient(c_numerator, c_denominator, v_power, d_power):
-    if (c_numerator == 0 and c_denominator == 0) and v_power == 0 and d_power == 0:
+    if (c_numerator == 0 or c_denominator == 0) and v_power == 0 and d_power == 0:
         print(f"Error! Please enter valid values aside from 0.")
         return
-    elif (c_numerator == 0 and c_denominator) or v_power == 0 or d_power == 0:
+    elif (c_numerator == 0 or c_denominator == 0) or v_power == 0 or d_power == 0:
         print(f"Error! Please enter a valid value aside from 0.")
         return
     if d_power > v_power:
@@ -62,13 +62,13 @@ def derivative_pos_fractional_coefficient(c_numerator, c_denominator, v_power, d
 
 # This function calculates monomial derivatives for all fractional powers
 def derivative_fractional_power_coefficient_not_fraction(coefficient, numerator, denominator, d_power):
-    if coefficient == 0 and (numerator == 0 and denominator == 0) and d_power == 0:
+    if coefficient == 0 and (numerator == 0 or denominator == 0) and d_power == 0:
          print(f"Error! Please enter valid values aside from 0.")
          return
-    elif (coefficient == 0 and numerator == 0) or (denominator == 0 and d_power == 0):
+    elif (coefficient == 0 or numerator == 0) or (denominator == 0 and d_power == 0):
              print(f"Error! Please enter valid values aside from 0.")
              return
-    elif coefficient == 0 or (numerator == 0 and denominator == 0) or d_power == 0:
+    elif coefficient == 0 or (numerator == 0 or denominator == 0) or d_power == 0:
         print(f"Error! Please enter a valid value aside from 0.")
         return
     if d_power < 0:
@@ -94,13 +94,10 @@ def derivative_fractional_power_coefficient_not_fraction(coefficient, numerator,
 
 # This function calculates monomial derivatives for all fractional powers and coefficients
 def derivative_fractional_power_coefficient_fraction(c_numerator, c_denominator, numerator, denominator, d_power):
-    if (c_numerator == 0 and c_denominator == 0) and (numerator == 0 and denominator == 0) and d_power == 0:
-         print(f"Error! Please enter valid values aside from 0.")
-         return
-    elif (c_numerator == 0 and c_denominator == 0) and (numerator == 0 or denominator == 0) and d_power == 0:
-             print(f"Error! Please enter valid values aside from 0.")
-             return
-    elif (c_numerator == 0 and c_denominator == 0) or (numerator == 0 and denominator == 0) or d_power == 0:
+    if (c_numerator == 0 or c_denominator == 0) and (numerator == 0 or denominator == 0) and d_power == 0:
+        print(f"Error! Please enter valid values aside from 0.")
+        return
+    elif (c_numerator == 0 or c_denominator == 0) or (numerator == 0 or denominator == 0) or d_power == 0:
         print(f"Error! Please enter a valid value aside from 0.")
         return
     if d_power < 0:
@@ -147,10 +144,10 @@ def derivative_neg(coefficient, v_power, d_power):
 
 # This function calculates monomial derivatives for negative powers with fractional coefficients
 def derivative_neg_fractional_coefficients(c_numerator, c_denominator, v_power, d_power):
-    if (c_numerator == 0 and c_denominator == 0) and v_power == 0 and d_power == 0:
+    if (c_numerator == 0 or c_denominator == 0) and v_power == 0 and d_power == 0:
              print(f"Error! Please enter valid values aside from 0.")
              return
-    elif (c_numerator == 0 and c_denominator) or v_power == 0 or d_power == 0:
+    elif (c_numerator == 0 or c_denominator == 0) or v_power == 0 or d_power == 0:
         print(f"Error! Please enter a valid value aside from 0.")
         return
     if d_power < 0:
@@ -163,6 +160,7 @@ def derivative_neg_fractional_coefficients(c_numerator, c_denominator, v_power, 
 
     if (c_numerator == 1 and c_denominator == 1):
         print(f"The derivative of the monomial x^({v_power}) at the derivative power of {d_power} is ({new_coefficient})x^({new_power}).")
+        return
     else:
         print(f"The derivative of the monomial ({coefficient})x^({v_power}) at the derivative power of {d_power} is ({new_coefficient})x^({new_power}).")
 
@@ -176,7 +174,7 @@ print()
 # If your derivative power > variable power, the answer is 0
 # Template for calling the function: derivative(0,0,0)
 # Finally, I implore you to enter your values in this order: coefficient, variable power (must be positive), derivative power
-derivative(0,0,0)
+derivative(3,2,1)
 derivative(0,0,0)
 derivative(0,0,0)
 
