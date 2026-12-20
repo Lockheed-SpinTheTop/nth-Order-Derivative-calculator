@@ -1,8 +1,8 @@
 from sympy import ff, factorial
-import math
 from fractions import Fraction
 import sys
 sys.set_int_max_str_digits(250000)
+
 # This function calculates monomial derivatives for numbers with positive integer powers
 def derivative(coefficient, v_power, d_power):
     if coefficient == 0 and v_power == 0 and d_power == 0:
@@ -13,6 +13,9 @@ def derivative(coefficient, v_power, d_power):
         return
     if d_power > v_power:
         print(f"The derivative of the monomial {coefficient}x^{v_power} at the derivative power of {d_power} is 0.")
+        return
+    if d_power < 0:
+        print(f"Error! Please enter a valid value.")
         return
     
     falling_factorial_result = ff(v_power, d_power)
@@ -39,6 +42,9 @@ def derivative_pos_fractional_coefficient(c_numerator, c_denominator, v_power, d
     if d_power > v_power:
         print(f"The derivative of the monomial ({c_numerator}/{c_denominator})x^{v_power} at the derivative power of {d_power} is 0.")
         return
+    if d_power < 0:
+        print(f"Error! Please enter a valid value.")
+        return
     
     falling_factorial_result = ff(v_power, d_power)
     coefficient = Fraction(c_numerator, c_denominator)
@@ -64,6 +70,9 @@ def derivative_fractional_power_coefficient_not_fraction(coefficient, numerator,
              return
     elif coefficient == 0 or (numerator == 0 and denominator == 0) or d_power == 0:
         print(f"Error! Please enter a valid value aside from 0.")
+        return
+    if d_power < 0:
+        print(f"Error! Please enter a valid value.")
         return
     
     power = Fraction(numerator, denominator)
@@ -94,6 +103,9 @@ def derivative_fractional_power_coefficient_fraction(c_numerator, c_denominator,
     elif (c_numerator == 0 and c_denominator == 0) or (numerator == 0 and denominator == 0) or d_power == 0:
         print(f"Error! Please enter a valid value aside from 0.")
         return
+    if d_power < 0:
+        print(f"Error! Please enter a valid value.")
+        return
 
     coefficient = Fraction(c_numerator, c_denominator)
     power = Fraction(numerator, denominator)
@@ -121,6 +133,9 @@ def derivative_neg(coefficient, v_power, d_power):
     elif coefficient == 0 or v_power == 0 or d_power == 0:
         print(f"Error! Please enter a valid value aside from 0.")
         return
+    if d_power < 0:
+        print(f"Error! Please enter a valid value.")
+        return
     falling_factorial_result = ff(v_power, d_power)
     new_coefficient = coefficient * falling_factorial_result
     new_power = v_power - d_power
@@ -137,6 +152,9 @@ def derivative_neg_fractional_coefficients(c_numerator, c_denominator, v_power, 
              return
     elif (c_numerator == 0 and c_denominator) or v_power == 0 or d_power == 0:
         print(f"Error! Please enter a valid value aside from 0.")
+        return
+    if d_power < 0:
+        print(f"Error! Please enter a valid value.")
         return
     falling_factorial_result = ff(v_power, d_power)
     coefficient = Fraction(c_numerator, c_denominator)
@@ -163,7 +181,7 @@ derivative(0,0,0)
 derivative(0,0,0)
 
 print("============================-----------------------------------------------------------------------------")
-print("Monomial (d/dx) when: Coefficient is fractional with fractional powers")
+print("Monomial (d/dx) when: Coefficient is fractional with whole powers")
 print()
 
 # Replace 0 with all the values you want for the coefficient, variable power numerator and denominator, and derivative power
@@ -217,6 +235,8 @@ derivative_neg(0,0,0)
 derivative_neg(0,0,0)
 
 print("============================-----------------------------------------------------------------------------")
+print("Monomial (d/dx) when: Fractional coefficient and negative powers")
+print()
 # Replace 0 with all the values you want for the coefficient numerator and denominator, variable power, and derivative power
 # The variable is automatically x
 # Template for calling the function: derivative_neg_fractional_coefficients(0,0,0,0)
