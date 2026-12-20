@@ -12,7 +12,11 @@ If you cannot understand how to enter the values, please look at the comments in
 <img width="937" height="765" alt="Screenshot 2026-12-20 at 11 16 51 AM" src="https://github.com/user-attachments/assets/e2728d95-411c-4f8a-85ef-f77815841891" />
 
 # Performance
-Lastly, there are many capabilities of this code. The derivative order itself is only limited by your hardware and the speed of Python running the code, as to date it has successfully correctly run the 20,000th derivative of 1,000x^120,000 resulting in a 100,819 digit coefficient, the fastest it has actually called, run and printed a calculation is 7.1 microseconds, and the fastest it has ever called, hit a guard clause, and printed the response to date is 4.563 microseconds.
+The maximum derivative order is only limited by your hardware and Python's execution speed. To date, this calculator has achieved:
+
+* **Massive Scale:** Successfully computed the **20,000th derivative** of $1,000x^{120,000}$, producing a **100,819-digit coefficient**.
+* **Fast Execution:** Called, calculated, and printed a valid derivative in **7.1 microseconds**.
+* **Instant Guard Clauses:** Called, validated, and printed an error response in **4.563 microseconds**.
 
 <img width="942" height="767" alt="Screenshot 2026-12-20 at 11 17 55 AM" src="https://github.com/user-attachments/assets/61321868-ace6-44a7-9712-808fa711bd43" />
 
