@@ -43,5 +43,7 @@ The maximum derivative order is only limited by your hardware and Python's execu
 All these performance images are from a separate file made specifically for testing the speed of the functions. For my record, the time is below.
 
 <img width="877" height="751" alt="Screenshot 2026-12-20 at 11 30 15 AM" src="https://github.com/user-attachments/assets/6141d2a5-5d06-4ba8-bb95-eeec62365de5" />
-
+<br>
+<br>
+<br>
 Thank you.
